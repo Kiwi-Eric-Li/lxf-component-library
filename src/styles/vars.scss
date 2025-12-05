@@ -1,0 +1,78 @@
+// 定义全局的样式变量
+
+// 定义主题色
+$colors: (
+  primary: #409eff,
+  success: #67c23a,
+  warning: #e6a23c,
+  danger: #f56c6c,
+  info: #909399,
+);
+
+:root {
+  @each $val, $color in $colors {
+    // 生成主题色
+    --lxf-color-#{$val}: #{$color};
+    // 生成不同亮度的颜色
+    @for $i from 1 through 4 {
+      --lxf-color-#{$val}-light-#{2 * $i + 1}: #{mix(#fff, $color, ((2 * $i + 1) * 10 * 1%))};
+    }
+    --lxf-color-#{$val}-light-8: #{mix(#fff, $color, 80 * 1%)};
+    --lxf-color-#{$val}-dark-2: #{mix(#000, $color, 20 * 1%)};
+  }
+
+  --lxf-color-white: #fff;
+  --lxf-color-black: #000;
+  --lxf-bg-color: #ffffff;
+  --lxf-bg-color-page: #f2f3f5;
+  --lxf-bg-color-overlay: #ffffff;
+  --lxf-text-color-primary: #303133;
+  --lxf-text-color-regular: #606266;
+  --lxf-text-color-secondary: #909399;
+  --lxf-text-color-placeholder: #a8abb2;
+  --lxf-text-color-disabled: #c0c4cc;
+  --lxf-border-color: #dcdfe6;
+  --lxf-border-color-light: #e4e7ed;
+  --lxf-border-color-lighter: #ebeef5;
+  --lxf-border-color-extra-light: #f2f6fc;
+  --lxf-border-color-dark: #d4d7de;
+  --lxf-border-color-darker: #cdd0d6;
+  --lxf-fill-color: #f0f2f5;
+  --lxf-fill-color-light: #f5f7fa;
+  --lxf-fill-color-lighter: #fafafa;
+  --lxf-fill-color-extra-light: #fafcff;
+  --lxf-fill-color-dark: #ebedf0;
+  --lxf-fill-color-darker: #e6e8eb;
+  --lxf-fill-color-blank: #ffffff;
+
+  // 和 border 相关的变量
+  --lxf-border-width: 1px;
+  --lxf-border-style: solid;
+  --lxf-border-color-hover: var(--lxf-text-color-disabled);
+  --lxf-border: var(--lxf-border-width) var(--lxf-border-style) var(--lxf-border-color);
+  --lxf-border-radius-base: 4px;
+  --lxf-border-radius-small: 2px;
+  --lxf-border-radius-round: 20px;
+  --lxf-border-radius-circle: 100%;
+
+  // 和 font 相关的变量
+  --lxf-font-size-extra-large: 20px;
+  --lxf-font-size-large: 18px;
+  --lxf-font-size-medium: 16px;
+  --lxf-font-size-base: 14px;
+  --lxf-font-size-small: 13px;
+  --lxf-font-size-extra-small: 12px;
+  --lxf-font-family:
+    'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    '\5fae\8f6f\96c5\9ed1', Arial, sans-serif;
+  --lxf-font-weight-primary: 500;
+
+  // 和 disabled 相关的变量
+  --lxf-disabled-bg-color: var(--lxf-fill-color-light);
+  --lxf-disabled-text-color: var(--lxf-text-color-placeholder);
+  --lxf-disabled-border-color: var(--lxf-border-color-light);
+
+  // 和 transition 过渡相关的变量
+  --lxf-transition-duration: 0.3s;
+  --lxf-transition-duration-fast: 0.2s;
+}
